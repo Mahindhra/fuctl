@@ -59,11 +59,13 @@ export const AuthPage: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const user =
+      const authenticatedUser =
         mode === 'login'
           ? await login(email.trim(), password)
           : await register(fullName.trim(), email.trim(), password);
-      navigate(user.role === 'admin' ? '/admin' : redirectTo, { replace: true });
+      navigate(authenticatedUser?.role === 'admin' ? '/admin' : redirectTo, {
+        replace: true,
+      });
     } catch (err) {
       setError(extractApiError(err));
     } finally {

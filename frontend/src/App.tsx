@@ -30,7 +30,7 @@ const ProtectedRoute: React.FC<{
   if (!user) {
     return <Navigate to="/auth" state={{ from: location.pathname }} replace />;
   }
-  if (requireAdmin && user.role !== 'admin') {
+  if (requireAdmin && user?.role !== 'admin') {
     return <Navigate to="/dashboard" replace />;
   }
   return children;

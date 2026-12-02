@@ -76,7 +76,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
               </p>
               <p className="truncate text-xs text-ivory/55">{user.email}</p>
               <span className="mt-2 inline-block rounded-full border border-gold-soft/30 bg-gold-soft/10 px-2.5 py-0.5 font-mono text-[10px] uppercase text-gold-bright">
-                {user.role}
+                {user?.role}
               </span>
               <button
                 type="button"

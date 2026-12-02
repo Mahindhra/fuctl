@@ -25,6 +25,20 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (response) => {
+    if (typeof response.data === 'string' || response.data === null || typeof response.data !== 'object') {
+      return Promise.reject(
+        new Error(
+          'Backend API returned a non-JSON response (for example, static HTML). Ensure the Flask server is running and VITE_API_URL is configured.'
+        )
+      );
+    }
+    return response;
+  },
+  (error) => Promise.reject(error)
+);
+
 export function extractApiError(error: unknown): string {
   if (axios.isAxiosError(error)) {
     const data = error.response?.data as

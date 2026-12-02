@@ -167,7 +167,7 @@ export const Navbar: React.FC = () => {
                 >
                   Dashboard
                 </Link>
-                {user.role === 'admin' && (
+                {user?.role === 'admin' && (
                   <Link
                     to="/admin"
                     onClick={() => setMobileOpen(false)}
