@@ -1,0 +1,10 @@
+{
+  "dataset": "Oxford 102 Flowers",
+  "total_images": 8189,
+  "num_classes": 102,
+  "corrupted_skipped": 0,
+  "train_count": 5732,
+  "val_count": 1228,
+  "test_count": 1229,
+  "seed": 42
+}
